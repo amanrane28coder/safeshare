@@ -6,7 +6,7 @@
 
 **Paste anything before you share it. It finds the secrets you didn't know were in there.**
 
-[![Live demo](https://img.shields.io/badge/live_demo-amanrane28coder.github.io%2Fsafeshare-C87555?style=flat-square)](https://amanrane28coder.github.io/safeshare/)
+[![Live demo](https://img.shields.io/badge/live_demo-amanrane28coder.github.io%2Fsafeshare-C87555?style=flat-square)](https://safeshare-alpha.vercel.app/)
 [![Tests](https://img.shields.io/badge/tests-71%2F71_passing-2E7D32?style=flat-square)](#run-it)
 [![ML precision](https://img.shields.io/badge/ML_precision-1.000_(synthetic)-141311?style=flat-square)](#the-ai-on-device-not-in-a-chat-log)
 [![ML recall](https://img.shields.io/badge/ML_recall-0.905_(synthetic)-141311?style=flat-square)](#the-ai-on-device-not-in-a-chat-log)
@@ -14,7 +14,7 @@
 [![Built for](https://img.shields.io/badge/SLAY_HACKS_2026-responsible_AI-C87555?style=flat-square)](#devpost-copy-draft)
 [![License: MIT](https://img.shields.io/badge/license-MIT-141311?style=flat-square)](LICENSE)
 
-### [▶ Live demo](https://amanrane28coder.github.io/safeshare/) · [Source](https://github.com/amanrane28coder/safeshare)
+### [▶ Live demo](https://safeshare-alpha.vercel.app/) · [Source](https://github.com/amanrane28coder/safeshare)
 
 *No install, no account, no upload. Open the demo — the messy sample loads at risk 100/100.*
 
@@ -166,7 +166,7 @@ safeshare/
 └── README.md
 ```
 
-Live demo: **https://amanrane28coder.github.io/safeshare/**
+Live demo: **https://safeshare-alpha.vercel.app/**
 
 ---
 
@@ -176,7 +176,7 @@ Live demo: **https://amanrane28coder.github.io/safeshare/**
 **Tagline:** Paste anything before you share it — it finds the secrets you didn't know were in there.
 **Built with:** `javascript` `machine-learning` `responsible-ai` `privacy` `security`
 
-**Try it:** ▶ Live demo https://amanrane28coder.github.io/safeshare/ · Source https://github.com/amanrane28coder/safeshare — no install, no account; the messy sample loads at risk 100/100.
+**Try it:** ▶ Live demo https://safeshare-alpha.vercel.app/ · Source https://github.com/amanrane28coder/safeshare — no install, no account; the messy sample loads at risk 100/100.
 
 **Inspiration:** [edit to your words — personal moment: e.g. "I almost pasted a deploy log into an AI chat to debug it, then saw my own API key sitting in line 3."] That is the moment SafeShare exists for. 14 leaks hid in one ordinary deploy log I wrote as a test: 2 AI keys, a GitHub token, a database password, an Aadhaar number, a card. Developers and students paste exactly this into AI chats and Discord every day. The guardrail has to run *before* the paste — and it cannot itself send your secrets anywhere.
 
