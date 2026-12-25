@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="420" viewBox="0 0 1280 420" role="img" aria-label="SafeShare — paste anything before you share it. Risk 100 to 0, 100 percent local.">
+  <rect width="1280" height="420" fill="#141311"/>
+  <rect x="0" y="419" width="1280" height="1" fill="#2E2A24"/>
+  <!-- left: wordmark + tagline -->
+  <text x="64" y="86" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="26" font-weight="700" fill="#F4F1EA">Safe<tspan fill="#C87555">Share</tspan></text>
+  <text x="64" y="168" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="58" font-weight="700" letter-spacing="-1.5" fill="#F4F1EA">Paste anything</text>
+  <text x="64" y="232" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="58" font-weight="700" letter-spacing="-1.5" fill="#F4F1EA"><tspan fill="#C87555">before</tspan> you share it.</text>
+  <text x="64" y="282" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="20" fill="#A79E92">Finds the secrets you didn't know were in there —</text>
+  <text x="64" y="310" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="20" fill="#A79E92">API keys, tokens, Aadhaar/PAN, UPI IDs. On your device.</text>
+  <g font-family="ui-monospace,Menlo,Consolas,monospace" font-size="13" font-weight="600" letter-spacing="1">
+    <rect x="64" y="340" width="150" height="32" rx="5" fill="none" stroke="#2E2A24"/>
+    <text x="139" y="361" text-anchor="middle" fill="#A79E92">100% LOCAL</text>
+    <rect x="226" y="340" width="196" height="32" rx="5" fill="none" stroke="#2E2A24"/>
+    <text x="324" y="361" text-anchor="middle" fill="#A79E92">0 NETWORK REQUESTS</text>
+    <rect x="434" y="340" width="128" height="32" rx="5" fill="none" stroke="#2E2A24"/>
+    <text x="498" y="361" text-anchor="middle" fill="#A79E92">NO LLM CALL</text>
+  </g>
+  <!-- right: risk motif -->
+  <rect x="800" y="56" width="416" height="308" rx="12" fill="#1C1A17" stroke="#2E2A24"/>
+  <text x="836" y="98" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="13" font-weight="600" letter-spacing="2" fill="#6E675D">RISK SCORE</text>
+  <text x="1180" y="98" text-anchor="end" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="13" font-weight="700" letter-spacing="1" fill="#D96A5F">DO NOT SHARE YET</text>
+  <text x="836" y="196" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="96" font-weight="700" letter-spacing="-3" fill="#D96A5F">100<tspan font-size="28" fill="#6E675D" letter-spacing="0">/100</tspan></text>
+  <rect x="836" y="218" width="344" height="6" rx="3" fill="#23201B"/>
+  <rect x="836" y="218" width="344" height="6" rx="3" fill="#D96A5F"/>
+  <text x="836" y="252" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="14" fill="#A79E92">7 critical · 2 high · 3 medium · 2 low</text>
+  <g font-family="ui-monospace,Menlo,Consolas,monospace" font-size="14">
+    <text x="836" y="292" fill="#F4F1EA">sk-***ij</text>
+    <text x="950" y="292" fill="#6E675D">→</text>
+    <text x="978" y="292" fill="#C87555">[AI_API_KEY_1]</text>
+    <text x="836" y="322" fill="#F4F1EA">2345 *** 24</text>
+    <text x="978" y="322" fill="#6E675D">→</text>
+    <text x="1006" y="322" fill="#C87555">[AADHAAR_1]</text>
+  </g>
+  <text x="836" y="352" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="13" fill="#7FAE7A">share-safe copy ready · risk after redaction: 0</text>
+</svg>

@@ -1,12 +1,28 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>SafeShare — title card</title>
-<style>body{margin:0;background:#FAF9F6;color:#191919;font-family:-apple-system,Inter,Segoe UI,sans-serif;display:grid;place-items:center;min-height:100vh}
-.card{text-align:center;padding:60px}.logo{font-size:110px;font-weight:800;letter-spacing:-.03em}.logo span{color:#C87555}
-.tag{font-size:34px;color:#6B6259;max-width:900px;margin:18px auto}.stat{font-size:24px;font-weight:700}
-.stat b{color:#B3261E}.foot{margin-top:36px;color:#6B6259;font-size:20px}</style></head>
-<body><div class="card">
-<div class="logo">Safe<span>Share</span></div>
-<p class="tag">Paste anything before you share it. It finds the secrets you didn't know were in there.</p>
-<p class="stat">Risk <b>100/100</b> → share-safe copy in one click · 100% local · no LLM call</p>
-<p class="foot">AI-safety guardrail for the AI-sharing era · SLAY HACKS 2026</p>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#141311;color:#F4F1EA;font-family:"Helvetica Neue",Helvetica,Arial,system-ui,sans-serif;min-height:100vh;display:grid;place-items:center}
+.card{width:min(1200px,92vw);padding:64px 0}
+.top{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #2E2A24;padding-bottom:20px;font-family:ui-monospace,Menlo,monospace}
+.logo{font-size:28px;font-weight:700}.logo span{color:#C87555}
+.event{font-size:14px;letter-spacing:.12em;color:#6E675D;text-transform:uppercase}
+h1{font-size:clamp(52px,8vw,96px);line-height:1.02;letter-spacing:-.03em;margin:56px 0 0;font-weight:700}
+h1 em{font-style:normal;color:#C87555}
+.row{display:flex;gap:56px;align-items:end;flex-wrap:wrap;margin-top:40px}
+.tag{font-size:26px;color:#A79E92;max-width:620px;margin:0;line-height:1.5}
+.score{margin-left:auto;text-align:right}
+.score .n{font-size:120px;font-weight:700;letter-spacing:-.04em;line-height:1;color:#D96A5F;font-variant-numeric:tabular-nums}
+.score .n small{font-size:30px;color:#6E675D}
+.score .v{font-family:ui-monospace,Menlo,monospace;font-size:15px;font-weight:700;letter-spacing:.12em;color:#D96A5F;text-transform:uppercase}
+.badges{display:flex;gap:10px;flex-wrap:wrap;margin-top:52px;font-family:ui-monospace,Menlo,monospace}
+.badge{font-size:14px;font-weight:600;letter-spacing:.08em;color:#A79E92;border:1px solid #2E2A24;border-radius:5px;padding:8px 14px;text-transform:uppercase}
+.badge b{color:#7FAE7A}
+</style></head><body><div class="card">
+<div class="top"><div class="logo">Safe<span>Share</span></div><div class="event">Responsible AI · SLAY HACKS 2026</div></div>
+<h1>Paste anything <em>before</em> you share it.</h1>
+<div class="row">
+<p class="tag">14 leaks in one paste — API keys, Aadhaar, card. Found, explained, redacted. 100% local, no LLM call.</p>
+<div class="score"><div class="v">Do not share yet</div><div class="n">100<small>/100</small></div></div>
+</div>
+<div class="badges"><span class="badge"><b>●</b> 100% local</span><span class="badge">19 detectors + on-device ML</span><span class="badge">66/66 tests</span><span class="badge">0 network requests</span></div>
 </div></body></html>
