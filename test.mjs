@@ -52,6 +52,7 @@ ok('messy score 100 critical', messy.score===100 && messy.risk==='critical');
 ok('messy >=12 findings', messy.findings.length>=12);
 const aiPh=messy.findings.filter(f=>f.type==='openai_key').map(f=>f.placeholder);
 ok('same value same placeholder', aiPh.length===2 && aiPh[0]===aiPh[1]);
+ok('redacted re-scan clean', scan(messy.redacted).score===0 && scan(messy.redacted).findings.length===0);
 ok('redacted has placeholders', messy.redacted.includes('[AI_API_KEY_1]') && messy.redacted.includes('[AADHAAR_1]'));
 const secrets=['sk-proj-FAKEFAKEFAKE1234567890abcdefghij','ghp_FAKEFAKEFAKEFAKEFAKEFAKE1234567890','FAKEpassw0rd','2345 6789 0124','4111 1111 1111 1111'];
 const blob=JSON.stringify(messy)+exportGitHub(messy)+exportDiscord(messy)+exportEnvExample(messy)+aiWouldLearn(messy).join(' ');
@@ -126,12 +127,21 @@ ok('ml recall >=0.75 synthetic', recall>=0.75);
 const dir=mkdtempSync(join(tmpdir(),'safeshare-'));
 writeFileSync(join(dir,'messy.txt'),SAMPLE_MESSY);
 writeFileSync(join(dir,'clean.txt'),SAMPLE_CLEAN);
-const runCli=f=>{ try{ return {code:0,out:execFileSync('node',['safeshare.mjs',f],{encoding:'utf8'})}; }
+const runCli=(f,...extra)=>{ try{ return {code:0,out:execFileSync('node',['safeshare.mjs',f,...extra],{encoding:'utf8'})}; }
   catch(e){ return {code:e.status,out:e.stdout?.toString()||''}; } };
 const cliMessy=runCli(join(dir,'messy.txt')), cliClean=runCli(join(dir,'clean.txt'));
 ok('cli messy exit 1', cliMessy.code===1);
 ok('cli clean exit 0', cliClean.code===0);
 ok('cli no full secret', !cliMessy.out.includes('sk-proj-FAKEFAKEFAKE1234567890abcdefghij'));
+
+// CLI --json: parseable summary, masked only, exit codes unchanged
+const cliJson=runCli(join(dir,'messy.txt'),'--json');
+let parsed=null; try{ parsed=JSON.parse(cliJson.out); }catch{}
+ok('cli --json messy exit 1 + parses', cliJson.code===1 && parsed?.score===100 && parsed.findings.length>=12);
+ok('cli --json fields masked only', !!parsed && parsed.findings.every(f=>f.type&&f.severity&&f.confidence&&f.masked&&!('value' in f))
+  && !cliJson.out.includes('sk-proj-FAKEFAKEFAKE1234567890abcdefghij') && !cliJson.out.includes('FAKEpassw0rd'));
+const cliJsonClean=runCli(join(dir,'clean.txt'),'--json');
+ok('cli --json clean exit 0', cliJsonClean.code===0 && JSON.parse(cliJsonClean.out).findings.length===0);
 
 // Web/CLI parity: extract embedded engine from index.html, compare
 const html=readFileSync(new URL('./index.html',import.meta.url),'utf8');
@@ -143,6 +153,7 @@ if(m){
   ok('web/cli parity messy', a.score===b.score && a.findings.length===b.findings.length && a.redacted===b.redacted);
   ok('web/cli parity clean', web.scan(web.SAMPLE_CLEAN).score===0);
   ok('index zero external refs', !/(src|href)\s*=\s*"https?:/i.test(html));
+  ok('index CSP connect-src none', html.includes('Content-Security-Policy') && html.includes("connect-src 'none'"));
 }
 
 console.log(`PASS: ${pass}/${pass+fail} checks`);

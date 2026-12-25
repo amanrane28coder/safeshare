@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
 <title>SafeShare — paste anything before you share it</title>
 <style>
 :root{--canvas:#141311;--surface:#1C1A17;--surface2:#23201B;--ink:#F4F1EA;--muted:#A79E92;--faint:#6E675D;--accent:#C87555;--line:#2E2A24;--crit:#D96A5F;--high:#C87555;--med:#C9A44C;--low:#8A8175;--ok:#7FAE7A;--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;--sans:"Helvetica Neue",Helvetica,Arial,system-ui,sans-serif}
@@ -82,6 +83,11 @@ footer{color:var(--faint);margin-top:44px;padding-top:20px;border-top:1px solid 
 footer .sp{flex:1}
 @media(max-width:980px){.hero{grid-template-columns:1fr;gap:32px;padding-top:40px}.cols{grid-template-columns:1fr}.rail{position:static}.score{font-size:92px}}
 @media(max-width:640px){.wrap{padding:0 18px 56px}.fdetail{grid-template-columns:1fr;grid-column:1/4}.finding{grid-template-columns:88px minmax(0,1fr)}.conf{grid-column:2;text-align:left}.fhead{display:none}h1{font-size:42px}}
+.boundary{border:1px solid var(--accent);background:var(--surface);border-radius:10px;padding:24px;margin-top:24px}
+.boundary h2{margin:0 0 14px;font-size:19px;letter-spacing:-.01em;font-weight:650}
+.boundary .flow{font:13.5px/1.9 var(--mono);color:#D8D2C6;white-space:pre-wrap;word-break:break-word;margin:0}
+.boundary .no{color:var(--crit);font-weight:700}.boundary .yes{color:var(--ok);font-weight:700}
+.csp{font:12.5px var(--mono);color:var(--muted);margin:14px 0 0}.csp b{color:var(--ok)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto}}
 </style></head><body><div class="wrap">
 <header class="topbar">
@@ -95,6 +101,7 @@ footer .sp{flex:1}
     <h1>Paste anything <em>before</em> you share it.</h1>
     <p class="sub">It finds the secrets you didn't know were in there — API keys, tokens, Aadhaar/PAN, UPI IDs — explains what each leak unlocks, and hands back a share-safe copy.</p>
     <p class="trust">Sending secrets to a model to check for secrets would defeat the purpose. <b>So the AI runs on your device:</b> 19 deterministic detectors + an explainable ML classifier. Nothing uploaded, works offline.</p>
+    <p class="csp"><b>0 network requests</b> — enforced by CSP <code>connect-src 'none'</code>, verify in DevTools (Network tab stays empty).</p>
   </div>
   <div class="scorebox" aria-live="polite">
     <div class="lab"><span>2 · Risk score</span><span id="verdict" class="verdict"></span></div>
@@ -167,7 +174,13 @@ footer .sp{flex:1}
 </aside>
 </div>
 
-<footer><span>SafeShare — built solo Dec 25, 2026 for SLAY HACKS</span><span class="sp"></span><span>Sample data synthetic · all sample secrets fake · 66/66 tests</span></footer>
+<section class="boundary" aria-label="Privacy boundary"><h2>Privacy boundary — raw values never cross</h2>
+  <p class="flow">Your paste ──▶ [ on-device: 19 detectors + ML classifier ] ──▶ redacted copy / exports
+                     <span class="no">✕ no LLM call</span>   <span class="no">✕ no upload</span>   <span class="no">✕ no account</span>   <span class="yes">✓ CSP connect-src 'none'</span></p>
+  <p class="small" style="margin:12px 0 0">Only masked values and placeholders ever leave the scan — full secrets are never rendered, exported or printed (test-asserted). The page cannot phone home even if it wanted to: the Content-Security-Policy above forbids every connection.</p>
+</section>
+
+<footer><span>SafeShare — built solo Dec 25, 2026 for SLAY HACKS</span><span class="sp"></span><span>Sample data synthetic · all sample secrets fake · 71/71 tests</span></footer>
 </div>
 <script type="module">
 // __ENGINE_START__
@@ -241,6 +254,7 @@ function mlCandidates(text){
     if(token.includes('=')){ const eq=token.indexOf('='); ctx=token.slice(0,eq)+'='; start+=eq+1; token=token.slice(eq+1); }
     if(token.length<12 || isPlaceholder(token)) continue;
     if(/^\d+$/.test(token)) continue;
+    if(/^[a-z0-9-]+(\.[a-z0-9-]+)+\.[a-z]{2,}(\/\S*)?$/i.test(token) && !token.includes('_')) continue; // hostname/path, not a secret (keeps redacted re-scan clean)
     const {score,contributions}=classifyToken(token,ctx);
     if(score>=0.80) out.push({ type:'ml_secret', value:token, start, end:start+token.length,
       confidence:'likely', mlScore:score, contributions:contributions.slice(0,4),
@@ -262,6 +276,7 @@ function entropy(s){ const f={}; for(const c of s) f[c]=(f[c]||0)+1; return Obje
 function isPlaceholder(v){
   const s=v.trim().replace(/^['"]|['"]$/g,'');
   return /^(x{3,}|\*{3,}|\.{3,}|your[-_ ]|example|placeholder|changeme|insert[-_ ]|replace[-_ ]|<[^>]*>|\$\{[^}]*\}|process\.env|os\.environ|null|undefined|true|false|none|redacted)/i.test(s)
+    || /^\[?(?:AI_API_KEY|GITHUB_TOKEN|DB_PASSWORD|AWS_KEY|BEARER_TOKEN|STRIPE_KEY|GOOGLE_KEY|SLACK_TOKEN|PRIVATE_KEY|ML_SECRET|SECRET|AADHAAR|PAN|UPI_ID|PHONE|EMAIL|CARD|IFSC|INTERNAL_IP|JWT)_\d+\]?$/.test(s) // SafeShare's own placeholders: re-scan of redacted copy stays clean
     || /example\.(com|org|net)$/i.test(s) || /^(.)\1+$/.test(s);
 }
 function redactForm(v){ return v.length<=6 ? '***' : v.slice(0,3)+'***'+v.slice(-2); }

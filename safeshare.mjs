@@ -68,6 +68,7 @@ function mlCandidates(text){
     if(token.includes('=')){ const eq=token.indexOf('='); ctx=token.slice(0,eq)+'='; start+=eq+1; token=token.slice(eq+1); }
     if(token.length<12 || isPlaceholder(token)) continue;
     if(/^\d+$/.test(token)) continue;
+    if(/^[a-z0-9-]+(\.[a-z0-9-]+)+\.[a-z]{2,}(\/\S*)?$/i.test(token) && !token.includes('_')) continue; // hostname/path, not a secret (keeps redacted re-scan clean)
     const {score,contributions}=classifyToken(token,ctx);
     if(score>=0.80) out.push({ type:'ml_secret', value:token, start, end:start+token.length,
       confidence:'likely', mlScore:score, contributions:contributions.slice(0,4),
@@ -89,6 +90,7 @@ function entropy(s){ const f={}; for(const c of s) f[c]=(f[c]||0)+1; return Obje
 function isPlaceholder(v){
   const s=v.trim().replace(/^['"]|['"]$/g,'');
   return /^(x{3,}|\*{3,}|\.{3,}|your[-_ ]|example|placeholder|changeme|insert[-_ ]|replace[-_ ]|<[^>]*>|\$\{[^}]*\}|process\.env|os\.environ|null|undefined|true|false|none|redacted)/i.test(s)
+    || /^\[?(?:AI_API_KEY|GITHUB_TOKEN|DB_PASSWORD|AWS_KEY|BEARER_TOKEN|STRIPE_KEY|GOOGLE_KEY|SLACK_TOKEN|PRIVATE_KEY|ML_SECRET|SECRET|AADHAAR|PAN|UPI_ID|PHONE|EMAIL|CARD|IFSC|INTERNAL_IP|JWT)_\d+\]?$/.test(s) // SafeShare's own placeholders: re-scan of redacted copy stays clean
     || /example\.(com|org|net)$/i.test(s) || /^(.)\1+$/.test(s);
 }
 function redactForm(v){ return v.length<=6 ? '***' : v.slice(0,3)+'***'+v.slice(-2); }
@@ -234,9 +236,16 @@ if(isCli){
   const args=process.argv.slice(2);
   const file=args.find(a=>!a.startsWith('--'));
   const mode=(args.find(a=>a.startsWith('--mode'))?.split('=')[1]) || (args[args.indexOf('--mode')+1]) || 'ai';
-  if(!file){ console.error('Usage: node safeshare.mjs <file> [--mode ai|public|team] [--redact]'); process.exit(2); }
+  if(!file){ console.error('Usage: node safeshare.mjs <file> [--mode ai|public|team] [--redact] [--json]'); process.exit(2); }
   let text; try{ text=readFileSync(file,'utf8'); }catch(e){ console.error('Cannot read file:',e.message); process.exit(2); }
   const r=scan(text,['ai','public','team'].includes(mode)?mode:'ai');
+  if(args.includes('--json')){
+    // Summary only: type/severity/confidence/masked — never a full secret.
+    console.log(JSON.stringify({tool:'safeshare',score:r.score,risk:r.risk,mode:r.mode,
+      counts:r.counts,findings:r.findings.map(f=>({type:f.type,severity:f.severity,
+      confidence:f.confidence,masked:f.redacted,placeholder:f.placeholder}))},null,2));
+    process.exit(r.counts.critical+r.counts.high>0?1:0);
+  }
   console.log(`SafeShare risk ${r.score}/100 (${r.risk}) mode=${r.mode} findings=${r.findings.length}`);
   for(const f of r.findings) console.log(`[${f.severity}] ${f.label} ${f.redacted} -> ${f.placeholder} (${f.confidence}: ${f.why})`);
   if(args.includes('--redact')) console.log('\n--- share-safe version ---\n'+r.redacted);
